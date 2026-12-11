@@ -44,6 +44,23 @@ The rule is applied separately to two metrics from the step 02 sample-level stat
 
 An individual above either cutoff is removed. Many datasets have no individuals removed. 
 
+## Directory structure
+
+Scripts should be executed from the main directory, using `sbatch 01_scripts/script.sh`.
+
+```
+.
+├── 00_infofiles
+├── 01_scripts
+├── 02_output
+├── 03_filtered_vcfs
+├── 04_summary_statistics          
+├── 05_individual_filtered_vcfs  
+├── 06_second_site_filtered_vcfs
+├── 07_compare_plots
+└── 08_maf_mac_filtered_vcfs
+```
+
 ## Pipeline
 
 All scripts live in `01_scripts/` and are submitted from the project root with `sbatch 01_scripts/<script>`. Each numbered script is a submitter. It builds the list of input VCFs, submits a SLURM job array with one task per dataset, and then submits a job that merges or reports the results once all tasks have finished. The per-dataset work is done by the corresponding worker script it calls.
